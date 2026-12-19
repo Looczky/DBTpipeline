@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: nbp
+    config:
+      enabled: "{{ target.name != 'databricks' }}"
+    schema: raw
+    tables:
+      - name: rates

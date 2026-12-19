@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: stg_rates
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [code, rate_date]
+    columns:
+      - name: code
+        data_tests: [not_null]
+        description: "Currency code"
+      - name: rate_date
+        data_tests: [not_null]
+        description: "Date of the exchange rate"
+      - name: mid
+        data_tests: [not_null]
+        description: "Exchange rate in PLN"
+  - name: mart_rates
+    columns:
+      - name: code
+        data_tests: [unique, not_null]
+        description: "Currency code"
+      - name: observations
+        data_tests: [not_null]
+        description: "Number of observations"
+      - name: avg_pln
+        data_tests: [not_null]
+        description: "Average exchange rate in PLN"
+
+  - name: int_nbp_rates
+    description: "One response per NBP JSON file, before expanding the rates array."
+    columns:
+      - name: file_name
+        data_tests: [not_null]
+      - name: loaded_at
+        data_tests: [not_null]
+      - name: code
+        data_tests: [not_null]
+      - name: rates
+        data_tests: [not_null]
+
+  - name: raw_rates
+    description: "Latest observed rate per currency and publication date, including initial history."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [code, rate_date]
+    columns:
+      - name: code
+        data_tests: [not_null]
+      - name: rate_date
+        data_tests: [not_null]
+      - name: mid
+        data_tests: [not_null]
+      - name: loaded_at
+        data_tests: [not_null]
