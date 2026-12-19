@@ -1,0 +1,26 @@
+[project]
+name = "dbtpipeline"
+version = "0.1.0"
+description = "Exchange rates from NBP with Prefect, dbt, DuckDB and Databricks"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "databricks-sdk>=0.178.0",
+    "dbt>=2.0.20,<3",
+    "duckdb>=2.0.1",
+    "httpx>=0.29.0",
+    "pandas>=3.1.2",
+    "prefect>=3.9.8",
+    "pydantic>=2.14.4",
+]
+
+[tool.uv]
+prerelease = "disallow"
+
+[tool.pytest.ini_options]
+pythonpath = ["kursy"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

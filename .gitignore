@@ -1,0 +1,30 @@
+# Keep local settings and credentials private by default.
+.*
+!.gitignore
+!.python-version
+*.pem
+*.key
+*.p12
+*.pfx
+*.env
+*.env.*
+!/kursy/.env.example
+*.tfstate*
+/PLAN_NAUKI_DBT.md
+
+# Python
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Data and dbt output
+/data/
+*.duckdb*
+*.parquet
+*.log
+/kursy/logs/
+/kursy/target/
+/kursy/dbt_packages/
